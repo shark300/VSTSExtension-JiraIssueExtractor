@@ -1,3 +1,4 @@
 dist
 .github/workflows/ci.yml
 .github/workflows/release.yml
+tasks/extractor/tests/integration/setup.js
