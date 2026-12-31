@@ -12,7 +12,7 @@
     "winston": "^3.7.2"
   },
   "scripts": {
-    "integrationTest": "npm run build && tsc tests/integration/setup.ts && ts-mocha --file ./tests/unit/chai-setup.mjs --paths tests/integration/*.test.ts",
+    "integrationTest": "npm run build && tsc --ignoreConfig --target es2022 --module commonjs --strict false --types node --skipLibCheck tests/integration/setup.ts && ts-mocha --file ./tests/unit/chai-setup.mjs --paths tests/integration/*.test.ts",
     "test": "ts-mocha --file ./tests/unit/chai-setup.mjs --paths tests/unit/*.test.ts",
     "test:watch": "ts-mocha --file ./tests/unit/chai-setup.mjs --paths tests/unit/*.test.ts -w --watch-files **/*.ts",
     "lint:check": "eslint . && prettier --check ../.. --ignore-path ../../.prettierignore",
@@ -29,8 +29,8 @@
     "@types/chai-as-promised": "^8.0.2",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.46.3",
-    "@typescript-eslint/parser": "^8.46.3",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
     "eslint": "^10.17.0",
@@ -46,7 +46,7 @@
     "tsc-alias": "^1.6.7",
     "tsconfig-paths": "^4.2.0",
     "typed-rest-client": "^3.1.2",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=24"

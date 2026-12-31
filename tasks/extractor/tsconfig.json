@@ -1,16 +1,17 @@
 {
   "compilerOptions": {
     "target": "es2022",
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     },
     "module": "commonjs",
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "outDir": "./dist",
-    "lib": ["es2022"]
+    "lib": ["es2022"],
+    "rootDir": "./src",
+    "strict": false
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "tests/**/*.ts"]
