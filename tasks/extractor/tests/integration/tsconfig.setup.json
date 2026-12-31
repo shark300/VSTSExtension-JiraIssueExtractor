@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": ".",
+    "types": ["node"]
+  },
+  "include": ["setup.ts"],
+  "exclude": []
+}
