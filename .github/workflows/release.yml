@@ -41,14 +41,14 @@ jobs:
           node-version: '24'
 
       - name: Install build tools
-        run: npm install --prefix .github/tools --no-audit --no-fund
+        run: npm install --prefix tools --no-audit --no-fund
 
       - name: Calculate SemVer with git-cliff
         id: version
         shell: bash
         run: |
           set -euo pipefail
-          BASE_VERSION="$(.github/tools/node_modules/.bin/git-cliff --config .github/cliff.toml --use-branch-tags --bumped-version)"
+          BASE_VERSION="$(tools/node_modules/.bin/git-cliff --config .github/cliff.toml --use-branch-tags --bumped-version)"
           [[ "$BASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
             echo "::error::git-cliff returned an invalid base version: $BASE_VERSION"
             exit 1
@@ -140,7 +140,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          .github/tools/node_modules/.bin/tfx extension create \
+          tools/node_modules/.bin/tfx extension create \
             --manifest-globs "$MANIFEST_FILE" \
             --override "{\"version\":\"$VERSION\"}" \
             --output-path "dist/$VSIX_PREFIX-$ARTIFACT_VERSION.vsix" \
@@ -250,8 +250,8 @@ jobs:
             echo "::notice::Marketplace upload skipped: MARKETPLACE_PAT secret missing."
             exit 0
           fi
-          npm install --prefix .github/tools --no-audit --no-fund
-          .github/tools/node_modules/.bin/tfx extension publish --publisher AttilaHajdu \
+          npm install --prefix tools --no-audit --no-fund
+          tools/node_modules/.bin/tfx extension publish --publisher AttilaHajdu \
             --vsix "dist/$VSIX_PREFIX-$VERSION.vsix" \
             --auth-type pat --token "$MARKETPLACE_PAT" --no-prompt
 
